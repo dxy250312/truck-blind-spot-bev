@@ -1,0 +1,70 @@
+{
+  "canvas_size": [800, 1000],
+  "output_fps": 12,
+  "sync_tolerance_ms": 80,
+  "stale_frame_ms": 800,
+  "calibration_status": "rough",
+  "exposure_compensation": true,
+  "exposure_gain_alpha": 0.04,
+  "show_grid": false,
+  "show_status": false,
+  "show_danger_zones": false,
+  "truck_label": "",
+  "truck_polygon_px": [[610, 150], [760, 150], [760, 850], [610, 850]],
+  "camera_markers_px": [
+    {"label": "A", "center_px": [610, 150], "protrude_px": 30},
+    {"label": "B", "center_px": [610, 467], "protrude_px": 30},
+    {"label": "C", "center_px": [610, 850], "protrude_px": 30}
+  ],
+  "installation": {
+    "coordinate_origin": "车尾摄像头 C 在车身侧边地面的垂足",
+    "camera_height_m": 2.19,
+    "rear_c_x_m": 0.0,
+    "middle_b_x_m": 1.095,
+    "front_a_x_m": 2.0
+  },
+  "cameras": [
+    {
+      "name": "rear_C",
+      "source": "v4l2:///dev/video4",
+      "input_size": [1280, 720],
+      "fps": 15,
+      "fourcc": "MJPG",
+      "queue_size": 4,
+      "reconnect_seconds": 1.0,
+      "mapping": "homography",
+      "source_points": [[200, 180], [1080, 180], [1080, 710], [200, 710]],
+      "bev_points": [[0, 999], [0, 630], [600, 630], [600, 999]],
+      "valid_polygon_bev": [[0, 630], [600, 630], [600, 999], [0, 999]],
+      "feather_radius_px": 36
+    },
+    {
+      "name": "middle_B",
+      "source": "v4l2:///dev/video2",
+      "input_size": [1280, 720],
+      "fps": 15,
+      "fourcc": "MJPG",
+      "queue_size": 4,
+      "reconnect_seconds": 1.0,
+      "mapping": "homography",
+      "source_points": [[200, 180], [1080, 180], [1080, 710], [200, 710]],
+      "bev_points": [[0, 685], [0, 315], [600, 315], [600, 685]],
+      "valid_polygon_bev": [[0, 315], [600, 315], [600, 685], [0, 685]],
+      "feather_radius_px": 36
+    },
+    {
+      "name": "front_A",
+      "source": "v4l2:///dev/video0",
+      "input_size": [1280, 720],
+      "fps": 15,
+      "fourcc": "MJPG",
+      "queue_size": 4,
+      "reconnect_seconds": 1.0,
+      "mapping": "homography",
+      "source_points": [[200, 180], [1080, 180], [1080, 710], [200, 710]],
+      "bev_points": [[0, 370], [0, 0], [600, 0], [600, 370]],
+      "valid_polygon_bev": [[0, 0], [600, 0], [600, 370], [0, 370]],
+      "feather_radius_px": 36
+    }
+  ]
+}
